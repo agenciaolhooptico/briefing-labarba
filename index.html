@@ -1,0 +1,1237 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Briefing de Iniciação — La Barba × Olho Óptico</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0c0c0c;
+    --dark: #1a1a1a;
+    --mid: #555;
+    --light: #999;
+    --rule: #ddd;
+    --bg: #fafafa;
+    --white: #fff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .site-header {
+    background: var(--black);
+    color: var(--white);
+    padding: 0 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .site-header .brand {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: #aaa;
+  }
+
+  .site-header .brand span { color: var(--white); }
+
+  .progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: var(--white);
+    width: 0%;
+    transition: width .2s ease;
+  }
+
+  .cover {
+    background: var(--black);
+    color: var(--white);
+    padding: 100px 60px 80px;
+    border-bottom: 1px solid #222;
+  }
+
+  .cover-label {
+    font-size: 11px;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 24px;
+  }
+
+  .cover h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(52px, 8vw, 96px);
+    line-height: 1;
+    margin-bottom: 16px;
+    letter-spacing: -.02em;
+  }
+
+  .cover h1 em { font-style: italic; color: #888; }
+
+  .cover-sub {
+    font-size: 16px;
+    color: #666;
+    max-width: 520px;
+    margin-bottom: 48px;
+    line-height: 1.7;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 48px;
+    border-top: 1px solid #222;
+    padding-top: 32px;
+  }
+
+  .cover-meta-item label {
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #555;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .cover-meta-item span {
+    font-size: 13px;
+    color: #ccc;
+    font-weight: 500;
+  }
+
+  .section-nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 60px;
+    overflow-x: auto;
+    white-space: nowrap;
+    position: sticky;
+    top: 64px;
+    z-index: 90;
+  }
+
+  .section-nav a {
+    display: inline-block;
+    padding: 16px 0;
+    margin-right: 36px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--light);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+  }
+
+  .section-nav a:hover,
+  .section-nav a.active {
+    color: var(--black);
+    border-color: var(--black);
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .form-section {
+    padding: 72px 0 40px;
+  }
+
+  .form-section + .form-section {
+    border-top: 1px solid var(--rule);
+  }
+
+  .section-header {
+    margin-bottom: 40px;
+  }
+
+  .section-number {
+    font-size: 10px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-bottom: 8px;
+  }
+
+  .section-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--black);
+    margin-bottom: 8px;
+    letter-spacing: -.01em;
+  }
+
+  .section-header p {
+    font-size: 13px;
+    color: var(--light);
+    line-height: 1.6;
+  }
+
+  .field {
+    margin-bottom: 36px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  .field label .req {
+    color: var(--mid);
+    font-weight: 400;
+    margin-left: 4px;
+    font-size: 12px;
+  }
+
+  .field .hint {
+    font-size: 12px;
+    color: var(--light);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="number"],
+  textarea {
+    width: 100%;
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 0;
+    padding: 12px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--dark);
+    outline: none;
+    transition: border-color .15s;
+  }
+
+  input:focus,
+  textarea:focus {
+    border-color: var(--black);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .options.inline {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .option-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border: 1px solid var(--rule);
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+    user-select: none;
+  }
+
+  .option-item:hover { border-color: #bbb; }
+
+  .option-item input { display: none; }
+
+  .option-item.selected {
+    border-color: var(--black);
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .option-dot {
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .option-item.selected .option-dot::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--white);
+    border-radius: 50%;
+  }
+
+  .option-check {
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid currentColor;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+  }
+
+  .option-item.selected .option-check::after {
+    content: '✓';
+  }
+
+  .option-text {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .scale-wrap {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .scale-item {
+    flex: 1;
+    text-align: center;
+    padding: 10px 4px;
+    border: 1px solid var(--rule);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mid);
+    transition: all .15s;
+    user-select: none;
+  }
+
+  .scale-item:hover { border-color: #bbb; }
+
+  .scale-item.selected {
+    background: var(--black);
+    border-color: var(--black);
+    color: var(--white);
+  }
+
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+
+  .scale-labels span {
+    font-size: 11px;
+    color: var(--light);
+  }
+
+  .submit-section {
+    background: var(--black);
+    color: var(--white);
+    padding: 72px 60px;
+    margin-top: 80px;
+    text-align: center;
+  }
+
+  .submit-section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    margin-bottom: 12px;
+    letter-spacing: -.01em;
+  }
+
+  .submit-section p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 36px;
+  }
+
+  .btn-submit {
+    background: var(--white);
+    color: var(--black);
+    border: none;
+    padding: 16px 48px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity .2s;
+  }
+
+  .btn-submit:hover { opacity: .85; }
+
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 48px;
+  }
+
+  .success-msg h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    margin-bottom: 12px;
+    color: var(--white);
+  }
+
+  .success-msg p {
+    color: #666;
+    font-size: 14px;
+  }
+
+  .error-msg {
+    display: none;
+    margin-top: 18px;
+    color: #ffb3b3;
+    font-size: 13px;
+  }
+
+  .access-note {
+    background: #fff;
+    border: 1px solid var(--rule);
+    padding: 18px;
+    font-size: 13px;
+    color: var(--mid);
+    margin-bottom: 28px;
+  }
+
+  @media (max-width: 640px) {
+    .site-header,
+    .section-nav {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    .cover {
+      padding: 60px 24px 48px;
+    }
+
+    .cover-meta {
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .container {
+      padding: 0 24px;
+    }
+
+    .submit-section {
+      padding: 48px 24px;
+    }
+
+    .scale-item {
+      padding: 10px 2px;
+      font-size: 12px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="brand"><span>Olho Óptico</span> · Briefing de Iniciação</div>
+  <div class="brand" style="font-size:10px">La Barba · 2026</div>
+  <div class="progress-bar" id="progressBar"></div>
+</header>
+
+<section class="cover">
+  <div class="cover-label">Briefing de Iniciação</div>
+  <h1>La <em>Barba</em></h1>
+  <p class="cover-sub">Este briefing é o nosso ponto de partida real. Quanto mais detalhado, mais certeiro será o trabalho. Leva em média 20 minutos — e cada resposta vai direto para a estratégia.</p>
+
+  <div class="cover-meta">
+    <div class="cover-meta-item"><label>Cliente</label><span>La Barba Barbearia</span></div>
+    <div class="cover-meta-item"><label>Agência</label><span>Olho Óptico</span></div>
+    <div class="cover-meta-item"><label>Início</label><span>Abril 2026</span></div>
+    <div class="cover-meta-item"><label>Contrato</label><span>3 meses</span></div>
+  </div>
+</section>
+
+<nav class="section-nav">
+  <a href="#s1" class="active">01 · Negócio</a>
+  <a href="#s2">02 · Marca</a>
+  <a href="#s3">03 · Público</a>
+  <a href="#s4">04 · Conteúdo</a>
+  <a href="#s5">05 · Barbeiros</a>
+  <a href="#s6">06 · Serviços</a>
+  <a href="#s7">07 · Metas</a>
+  <a href="#s8">08 · Operacional</a>
+  <a href="#s9">09 · Acessos</a>
+  <a href="#s10">10 · Materiais</a>
+  <a href="#s11">11 · Datas</a>
+  <a href="#s12">12 · Números</a>
+  <a href="#s13">13 · Produção</a>
+</nav>
+
+<form id="briefingForm" action="https://formspree.io/f/mwvargzo" method="POST">
+  <input type="hidden" name="_subject" value="Briefing de Iniciação — La Barba">
+  <input type="hidden" name="formulario" value="Briefing de Iniciação — La Barba">
+
+  <div class="container">
+
+    <section class="form-section" id="s1">
+      <div class="section-header">
+        <div class="section-number">Seção 01</div>
+        <h2>O Negócio</h2>
+        <p>Queremos entender a La Barba como negócio — não só como barbearia.</p>
+      </div>
+
+      <div class="field">
+        <label>Quem será o responsável pelo atendimento com a agência? <span class="req">*</span></label>
+        <div class="hint">Pessoa de referência dentro da La Barba para aprovações, alinhamentos, dúvidas e feedbacks.</div>
+        <input type="text" name="responsavel_agencia_nome" placeholder="Nome completo e como prefere ser chamado" required>
+      </div>
+
+      <div class="field">
+        <label>WhatsApp desta pessoa <span class="req">*</span></label>
+        <input type="tel" name="responsavel_agencia_whatsapp" placeholder="(18) 9 0000-0000" required>
+      </div>
+
+      <div class="field">
+        <label>E-mail desta pessoa</label>
+        <input type="email" name="email_cliente" placeholder="email@dominio.com">
+      </div>
+
+      <div class="field">
+        <label>Endereço completo da barbearia <span class="req">*</span></label>
+        <input type="text" name="endereco_barbearia" placeholder="Rua, número, bairro, cidade" required>
+      </div>
+
+      <div class="field">
+        <label>Há quanto tempo a La Barba está no mercado?</label>
+        <div class="options inline" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="tempo_mercado" value="Menos de 1 ano"><div class="option-dot"></div><span class="option-text">Menos de 1 ano</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="tempo_mercado" value="1–2 anos"><div class="option-dot"></div><span class="option-text">1–2 anos</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="tempo_mercado" value="3–5 anos"><div class="option-dot"></div><span class="option-text">3–5 anos</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="tempo_mercado" value="Mais de 5 anos"><div class="option-dot"></div><span class="option-text">Mais de 5 anos</span></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Qual é o horário de funcionamento atual?</label>
+        <input type="text" name="horario_funcionamento" placeholder="Ex: Seg–Sex 9h–19h, Sáb 9h–17h">
+      </div>
+
+      <div class="field">
+        <label>Existe algum sistema de agendamento online? Qual?</label>
+        <input type="text" name="sistema_agendamento" placeholder="Trinks, Booksy, WhatsApp, nenhum...">
+      </div>
+
+      <div class="field">
+        <label>Como funciona hoje o processo de agendamento dos clientes?</label>
+        <textarea name="processo_agendamento" placeholder="Descreva o passo a passo: o cliente entra em contato, escolhe o barbeiro, marca pelo app..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Qual é o ticket médio atual por atendimento?</label>
+        <div class="options inline" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="ticket_medio_atual_faixa" value="Até R$60"><div class="option-dot"></div><span class="option-text">Até R$60</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="ticket_medio_atual_faixa" value="R$60–90"><div class="option-dot"></div><span class="option-text">R$60–90</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="ticket_medio_atual_faixa" value="R$90–120"><div class="option-dot"></div><span class="option-text">R$90–120</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="ticket_medio_atual_faixa" value="Acima de R$120"><div class="option-dot"></div><span class="option-text">Acima de R$120</span></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Qual o ticket médio que vocês querem atingir?</label>
+        <input type="text" name="ticket_medio_desejado" placeholder="Ex: R$120 por atendimento">
+      </div>
+
+      <div class="field">
+        <label>Como está a distribuição da agenda hoje, de forma geral?</label>
+        <textarea name="distribuicao_agenda_atual" placeholder="Ex: Vitor está sempre cheio, Barbeiro X tem dias ociosos, início de semana é mais fraco..."></textarea>
+      </div>
+    </section>
+
+    <section class="form-section" id="s2">
+      <div class="section-header">
+        <div class="section-number">Seção 02</div>
+        <h2>A Marca</h2>
+        <p>Rebranding em andamento — precisamos entender para onde a identidade está indo.</p>
+      </div>
+
+      <div class="field">
+        <label>Como vocês descreveriam a La Barba em uma frase?</label>
+        <textarea name="descricao_marca_frase" placeholder="Ex: A barbearia que trata cada corte como uma experiência, não uma passagem..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Quais adjetivos definem a La Barba? <span class="req">Escolha até 5</span></label>
+        <div class="options inline" data-type="check">
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="adjetivos_marca[]" value="Premium"><div class="option-check"></div><span class="option-text">Premium</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="adjetivos_marca[]" value="Exclusiva"><div class="option-check"></div><span class="option-text">Exclusiva</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="adjetivos_marca[]" value="Acolhedora"><div class="option-check"></div><span class="option-text">Acolhedora</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="adjetivos_marca[]" value="Confiante"><div class="option-check"></div><span class="option-text">Confiante</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="adjetivos_marca[]" value="Técnica"><div class="option-check"></div><span class="option-text">Técnica</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="adjetivos_marca[]" value="Masculina"><div class="option-check"></div><span class="option-text">Masculina</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="adjetivos_marca[]" value="Moderna"><div class="option-check"></div><span class="option-text">Moderna</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="adjetivos_marca[]" value="Clássica"><div class="option-check"></div><span class="option-text">Clássica</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="adjetivos_marca[]" value="Minimalista"><div class="option-check"></div><span class="option-text">Minimalista</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="adjetivos_marca[]" value="Sofisticada"><div class="option-check"></div><span class="option-text">Sofisticada</span></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>O rebranding está em que fase?</label>
+        <div class="options" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="fase_rebranding" value="Ainda em desenvolvimento — não temos nada fechado ainda"><div class="option-dot"></div><span class="option-text">Ainda em desenvolvimento — não temos nada fechado ainda</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="fase_rebranding" value="Identidade visual pronta, falta aplicação"><div class="option-dot"></div><span class="option-text">Identidade visual pronta, falta aplicação</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="fase_rebranding" value="Tudo pronto — já pode começar a usar"><div class="option-dot"></div><span class="option-text">Tudo pronto — já pode começar a usar</span></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Existe um manual de marca ou guia de identidade visual? Se sim, pode compartilhar?</label>
+        <input type="url" name="manual_marca_link" placeholder="https://...">
+      </div>
+
+      <div class="field">
+        <label>Quais marcas ou barbearias vocês admiram esteticamente? Por quê?</label>
+        <textarea name="referencias_esteticas" placeholder="Ex: Admiro a @vervbarbershop pela consistência visual..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>O que a La Barba NÃO é? O que vocês definitivamente não querem comunicar?</label>
+        <textarea name="o_que_nao_comunicar" placeholder="Ex: Não queremos parecer popular/barato. Não queremos um tom engraçado ou informal demais..."></textarea>
+      </div>
+    </section>
+
+    <section class="form-section" id="s3">
+      <div class="section-header">
+        <div class="section-number">Seção 03</div>
+        <h2>O Público</h2>
+        <p>Quanto mais claro o cliente ideal, mais certeiro o conteúdo e o tráfego.</p>
+      </div>
+
+      <div class="field">
+        <label>Qual é o perfil do cliente que vocês TÊM hoje?</label>
+        <textarea name="perfil_cliente_atual" placeholder="Idade, profissão, bairro, como chegou até vocês, frequência..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Qual é o perfil do cliente que vocês QUEREM ter?</label>
+        <textarea name="perfil_cliente_desejado" placeholder="Ex: Homens 25–45 anos, profissionais liberais e executivos..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Os adolescentes já são um público presente ou é algo que querem desenvolver?</label>
+        <div class="options" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="publico_adolescente" value="Sim, já temos bastante jovem — queremos fidelizar"><div class="option-dot"></div><span class="option-text">Sim, já temos bastante jovem — queremos fidelizar</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="publico_adolescente" value="Temos alguns, mas é pontual"><div class="option-dot"></div><span class="option-text">Temos alguns, mas é pontual</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="publico_adolescente" value="Não temos — queremos atrair"><div class="option-dot"></div><span class="option-text">Não temos — queremos atrair</span></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>O que faz um cliente voltar para a La Barba?</label>
+        <textarea name="motivo_cliente_voltar" placeholder="Ex: Atendimento, resultado do corte, ambiente, produto usado..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Já tiveram clientes que foram embora? Por qual motivo, geralmente?</label>
+        <textarea name="motivo_clientes_foram_embora" placeholder="Seja honesto — isso ajuda a mapear pontos de melhoria."></textarea>
+      </div>
+    </section>
+
+    <section class="form-section" id="s4">
+      <div class="section-header">
+        <div class="section-number">Seção 04</div>
+        <h2>Conteúdo e Comunicação</h2>
+        <p>Vamos entender o que já existe, o que funciona e o que precisa mudar.</p>
+      </div>
+
+      <div class="field">
+        <label>Qual é o @ do Instagram da La Barba? <span class="req">*</span></label>
+        <input type="text" name="instagram_labarba" placeholder="@labarba" required>
+      </div>
+
+      <div class="field">
+        <label>Existe algum outro perfil ou canal ativo?</label>
+        <input type="text" name="outros_canais" placeholder="@... ou nenhum">
+      </div>
+
+      <div class="field">
+        <label>O que já foi feito de conteúdo que funcionou bem?</label>
+        <textarea name="conteudo_funcionou" placeholder="Ex: Antes e depois, stories do Vitor, vídeos de corte..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>O que já foi feito e não funcionou?</label>
+        <textarea name="conteudo_nao_funcionou" placeholder="Ex: Posts de promoção não engajaram..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Vocês já têm fotos e vídeos de qualidade disponíveis para usar?</label>
+        <div class="options" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="material_midia_disponivel" value="Sim, temos bastante material bom"><div class="option-dot"></div><span class="option-text">Sim, temos bastante material bom</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="material_midia_disponivel" value="Temos alguma coisa, mas é pouco"><div class="option-dot"></div><span class="option-text">Temos alguma coisa, mas é pouco</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="material_midia_disponivel" value="Praticamente nada — precisaremos produzir do zero"><div class="option-dot"></div><span class="option-text">Praticamente nada — precisaremos produzir do zero</span></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Tem equipamento para gravação ou precisam de orientação?</label>
+        <div class="options" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="equipamento_gravacao" value="Temos câmera/equipamento"><div class="option-dot"></div><span class="option-text">Temos câmera/equipamento</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="equipamento_gravacao" value="Usamos o celular — mas queremos orientação"><div class="option-dot"></div><span class="option-text">Usamos o celular — mas queremos orientação</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="equipamento_gravacao" value="Não temos nada e não sabemos por onde começar"><div class="option-dot"></div><span class="option-text">Não temos nada e não sabemos por onde começar</span></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Qual tom de voz vocês querem adotar na comunicação?</label>
+        <div class="options" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="tom_de_voz" value="Sofisticado e reservado"><div class="option-dot"></div><span class="option-text">Sofisticado e reservado — poucos mas certeiros</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="tom_de_voz" value="Próximo e humano"><div class="option-dot"></div><span class="option-text">Próximo e humano — como um amigo de confiança</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="tom_de_voz" value="Informativo e técnico"><div class="option-dot"></div><span class="option-text">Informativo e técnico — mostrando autoridade</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="tom_de_voz" value="Uma mistura"><div class="option-dot"></div><span class="option-text">Uma mistura — queremos conversar sobre isso</span></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Existe algum tema ou assunto que vocês NÃO querem ver no Instagram?</label>
+        <textarea name="temas_nao_desejados" placeholder="Ex: Não queremos memes, política, trends de TikTok..."></textarea>
+      </div>
+    </section>
+
+    <section class="form-section" id="s5">
+      <div class="section-header">
+        <div class="section-number">Seção 05</div>
+        <h2>Os Barbeiros</h2>
+        <p>Um dos pilares da estratégia é distribuir a demanda — precisamos conhecer cada um.</p>
+      </div>
+
+      <div class="field"><label>Nome e apelido: Barbeiro 1</label><input type="text" name="barbeiro_1_nome" placeholder="Ex: Vitor Souza — o Vitor"></div>
+      <div class="field"><label>Especialidade ou ponto forte do Barbeiro 1</label><input type="text" name="barbeiro_1_especialidade" placeholder="Ex: Degradê, navalhado, selagem..."></div>
+
+      <div class="field">
+        <label>Como o Barbeiro 1 se sente com câmera e redes sociais?</label>
+        <div class="options inline" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="barbeiro_1_camera" value="Tranquilo, já faz"><div class="option-dot"></div><span class="option-text">Tranquilo, já faz</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="barbeiro_1_camera" value="Um pouco tímido"><div class="option-dot"></div><span class="option-text">Um pouco tímido</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="barbeiro_1_camera" value="Não gosta muito"><div class="option-dot"></div><span class="option-text">Não gosta muito</span></div>
+        </div>
+      </div>
+
+      <div class="field"><label>Nome e apelido: Barbeiro 2</label><input type="text" name="barbeiro_2_nome" placeholder="Ex: Rafael Lima — o Rafa"></div>
+      <div class="field"><label>Especialidade ou ponto forte do Barbeiro 2</label><input type="text" name="barbeiro_2_especialidade" placeholder="Ex: Barba, corte clássico..."></div>
+
+      <div class="field">
+        <label>Como o Barbeiro 2 se sente com câmera e redes sociais?</label>
+        <div class="options inline" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="barbeiro_2_camera" value="Tranquilo, já faz"><div class="option-dot"></div><span class="option-text">Tranquilo, já faz</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="barbeiro_2_camera" value="Um pouco tímido"><div class="option-dot"></div><span class="option-text">Um pouco tímido</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="barbeiro_2_camera" value="Não gosta muito"><div class="option-dot"></div><span class="option-text">Não gosta muito</span></div>
+        </div>
+      </div>
+
+      <div class="field"><label>Nome e apelido: Barbeiro 3</label><input type="text" name="barbeiro_3_nome" placeholder="Ex: Lucas Mendes — o Lucas"></div>
+      <div class="field"><label>Especialidade ou ponto forte do Barbeiro 3</label><input type="text" name="barbeiro_3_especialidade" placeholder="Ex: Coloração, mechas, barba..."></div>
+
+      <div class="field">
+        <label>Como o Barbeiro 3 se sente com câmera e redes sociais?</label>
+        <div class="options inline" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="barbeiro_3_camera" value="Tranquilo, já faz"><div class="option-dot"></div><span class="option-text">Tranquilo, já faz</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="barbeiro_3_camera" value="Um pouco tímido"><div class="option-dot"></div><span class="option-text">Um pouco tímido</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="barbeiro_3_camera" value="Não gosta muito"><div class="option-dot"></div><span class="option-text">Não gosta muito</span></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Como vocês querem posicionar os barbeiros? O que cada um representa?</label>
+        <textarea name="posicionamento_barbeiros" placeholder="Ex: Vitor é o técnico de referência, Rafa é o acolhedor..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Há algum barbeiro que os clientes ainda não conhecem bem mas tem muito potencial?</label>
+        <textarea name="barbeiro_potencial" placeholder="Nos conta..."></textarea>
+      </div>
+    </section>
+
+    <section class="form-section" id="s6">
+      <div class="section-header">
+        <div class="section-number">Seção 06</div>
+        <h2>Serviços e Produtos</h2>
+        <p>Precisamos conhecer tudo o que a La Barba oferece.</p>
+      </div>
+
+      <div class="field">
+        <label>Quais serviços a La Barba oferece hoje?</label>
+        <div class="options" data-type="check">
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="servicos_oferecidos[]" value="Corte masculino"><div class="option-check"></div><span class="option-text">Corte masculino</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="servicos_oferecidos[]" value="Barba"><div class="option-check"></div><span class="option-text">Barba</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="servicos_oferecidos[]" value="Corte + barba"><div class="option-check"></div><span class="option-text">Corte + barba (combo)</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="servicos_oferecidos[]" value="Selagem/hidratação capilar"><div class="option-check"></div><span class="option-text">Selagem/hidratação capilar</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="servicos_oferecidos[]" value="Coloração/mechas"><div class="option-check"></div><span class="option-text">Coloração/mechas</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="servicos_oferecidos[]" value="Sobrancelha"><div class="option-check"></div><span class="option-text">Sobrancelha</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="servicos_oferecidos[]" value="Pigmentação de barba"><div class="option-check"></div><span class="option-text">Pigmentação de barba</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="servicos_oferecidos[]" value="Tratamento de couro cabeludo"><div class="option-check"></div><span class="option-text">Tratamento de couro cabeludo</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="servicos_oferecidos[]" value="Venda de produtos home"><div class="option-check"></div><span class="option-text">Venda de produtos home</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="servicos_oferecidos[]" value="Outro"><div class="option-check"></div><span class="option-text">Outro</span></div>
+        </div>
+      </div>
+
+      <div class="field"><label>Qual serviço tem a maior margem de lucro?</label><input type="text" name="servico_maior_margem" placeholder="Ex: Selagem, coloração..."></div>
+      <div class="field"><label>Qual serviço é subvalorizado ou menos pedido, mas gostariam de vender mais?</label><textarea name="servico_subvalorizado" placeholder="Ex: Selagem é excelente mas poucos pedem..."></textarea></div>
+      <div class="field"><label>Quais marcas de produtos vocês usam e vendem?</label><input type="text" name="marcas_produtos" placeholder="Ex: American Crew, Barber Jack..."></div>
+      <div class="field"><label>Existe algum serviço que vocês gostariam de lançar nos próximos meses?</label><textarea name="servico_lancamento" placeholder="Ex: Ritual de barba premium..."></textarea></div>
+      <div class="field"><label>Vocês têm cardápio de serviços com preços? Pode compartilhar?</label><input type="url" name="cardapio_servicos_link" placeholder="https://..."></div>
+    </section>
+
+    <section class="form-section" id="s7">
+      <div class="section-header">
+        <div class="section-number">Seção 07</div>
+        <h2>Metas e Resultados</h2>
+        <p>O que o sucesso parece para a La Barba em 3 meses? E em 6?</p>
+      </div>
+
+      <div class="field"><label>O que vocês esperam que mude após os 3 primeiros meses?</label><textarea name="expectativa_3_meses" placeholder="Ex: X novos clientes por mês, agenda do Barbeiro X com Y%..."></textarea></div>
+
+      <div class="field">
+        <label>Qual é a prioridade número 1 agora?</label>
+        <div class="options" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="prioridade_1" value="Atrair novos clientes do novo bairro/condomínios"><div class="option-dot"></div><span class="option-text">Atrair novos clientes do novo bairro/condomínios</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="prioridade_1" value="Distribuir melhor a demanda entre os barbeiros"><div class="option-dot"></div><span class="option-text">Distribuir melhor a demanda entre os barbeiros</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="prioridade_1" value="Aumentar o ticket médio"><div class="option-dot"></div><span class="option-text">Aumentar o ticket médio por atendimento</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="prioridade_1" value="Consolidar o reposicionamento premium"><div class="option-dot"></div><span class="option-text">Consolidar o reposicionamento premium da marca</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="prioridade_1" value="Movimentar o início de semana"><div class="option-dot"></div><span class="option-text">Movimentar o início de semana</span></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Vocês têm metas de seguidores no Instagram?</label>
+        <div class="options inline" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="tem_meta_seguidores" value="Sim"><div class="option-dot"></div><span class="option-text">Sim</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="tem_meta_seguidores" value="Não"><div class="option-dot"></div><span class="option-text">Não — resultado no negócio é o que importa</span></div>
+        </div>
+        <input type="text" name="meta_seguidores" placeholder="Se sim, qual meta de seguidores?" style="margin-top:8px">
+      </div>
+
+      <div class="field">
+        <label>Em uma escala de 1 a 5, o quanto vocês estão dispostos a aparecer?</label>
+        <div class="hint">1 = Prefiro ficar por trás das câmeras, 5 = Topamos tudo.</div>
+        <div class="scale-wrap" data-name="participacao_conteudo">
+          <div class="scale-item" onclick="selectScale(this, 'participacao_conteudo')">1</div>
+          <div class="scale-item" onclick="selectScale(this, 'participacao_conteudo')">2</div>
+          <div class="scale-item" onclick="selectScale(this, 'participacao_conteudo')">3</div>
+          <div class="scale-item" onclick="selectScale(this, 'participacao_conteudo')">4</div>
+          <div class="scale-item" onclick="selectScale(this, 'participacao_conteudo')">5</div>
+        </div>
+        <div class="scale-labels"><span>Prefiro por trás das câmeras</span><span>Topamos tudo</span></div>
+      </div>
+
+      <div class="field">
+        <label>Já houve experiência anterior com agência ou assessoria?</label>
+        <div class="options" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="experiencia_agencia" value="Sim"><div class="option-dot"></div><span class="option-text">Sim</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="experiencia_agencia" value="Não"><div class="option-dot"></div><span class="option-text">Não</span></div>
+        </div>
+      </div>
+
+      <div class="field"><label>O que foi positivo nessa experiência anterior?</label><textarea name="experiencia_agencia_positivo"></textarea></div>
+      <div class="field"><label>O que foi negativo ou frustrante?</label><textarea name="experiencia_agencia_negativo"></textarea></div>
+      <div class="field"><label>Existe alguma data ou evento importante nos próximos 6 meses?</label><textarea name="datas_eventos_6_meses"></textarea></div>
+    </section>
+
+    <section class="form-section" id="s8">
+      <div class="section-header">
+        <div class="section-number">Seção 08</div>
+        <h2>Operacional e Aprovações</h2>
+        <p>Para o trabalho fluir bem, precisamos alinhar como vamos nos comunicar.</p>
+      </div>
+
+      <div class="field"><label>Quem vai ser o ponto de contato principal?</label><input type="text" name="ponto_contato_principal" placeholder="Nome e cargo/função"></div>
+
+      <div class="field">
+        <label>Quem tem autoridade para aprovar conteúdo?</label>
+        <div class="options" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="aprovador_conteudo" value="Só o Vitor"><div class="option-dot"></div><span class="option-text">Só o Vitor</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="aprovador_conteudo" value="Responsável indicado"><div class="option-dot"></div><span class="option-text">O responsável indicado acima</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="aprovador_conteudo" value="Qualquer um da equipe"><div class="option-dot"></div><span class="option-text">Qualquer um da equipe pode aprovar</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="aprovador_conteudo" value="Queremos aprovar tudo"><div class="option-dot"></div><span class="option-text">Queremos aprovar tudo antes de publicar</span></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Qual o prazo máximo para aprovar conteúdo?</label>
+        <div class="options inline" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="prazo_aprovacao" value="Algumas horas"><div class="option-dot"></div><span class="option-text">Algumas horas</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="prazo_aprovacao" value="24 horas"><div class="option-dot"></div><span class="option-text">24 horas</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="prazo_aprovacao" value="48 horas"><div class="option-dot"></div><span class="option-text">48 horas</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="prazo_aprovacao" value="Sem restrição"><div class="option-dot"></div><span class="option-text">Sem restrição</span></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Prefere receber o conteúdo por onde?</label>
+        <div class="options inline" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="canal_conteudo" value="WhatsApp"><div class="option-dot"></div><span class="option-text">WhatsApp</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="canal_conteudo" value="E-mail"><div class="option-dot"></div><span class="option-text">E-mail</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="canal_conteudo" value="Google Drive / Notion"><div class="option-dot"></div><span class="option-text">Google Drive / Notion</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="canal_conteudo" value="Tanto faz"><div class="option-dot"></div><span class="option-text">Tanto faz</span></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Vocês têm acesso ao gerenciador de anúncios do Meta?</label>
+        <div class="options" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="meta_business_status" value="Sim — podemos dar acesso à agência"><div class="option-dot"></div><span class="option-text">Sim — e podemos dar acesso à agência</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="meta_business_status" value="Temos, mas precisamos de ajuda para configurar"><div class="option-dot"></div><span class="option-text">Temos, mas precisamos de ajuda para configurar</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="meta_business_status" value="Não temos — precisamos criar do zero"><div class="option-dot"></div><span class="option-text">Não temos — precisamos criar do zero</span></div>
+        </div>
+      </div>
+
+      <div class="field"><label>Existe alguma ativação física planejada?</label><textarea name="ativacao_fisica_planejada"></textarea></div>
+      <div class="field"><label>Tem algo que ficou de fora e é importante saber?</label><textarea name="informacoes_extras" style="min-height:120px"></textarea></div>
+    </section>
+
+    <section class="form-section" id="s9">
+      <div class="section-header">
+        <div class="section-number">Seção 09</div>
+        <h2>Acessos e Permissões</h2>
+        <p>Não envie senhas por este formulário. Vamos orientar o acesso seguro depois.</p>
+      </div>
+
+      <div class="access-note">
+        Por segurança, este formulário não coleta senhas. Depois do briefing, a agência orienta como adicionar permissões no Instagram, Meta Business, Google Meu Negócio e sistema de agendamento.
+      </div>
+
+      <div class="field"><label>Usuário do Instagram</label><input type="text" name="instagram_usuario" placeholder="@labarba"></div>
+      <div class="field"><label>E-mail vinculado ao Instagram</label><input type="email" name="instagram_email_vinculado" placeholder="email@dominio.com"></div>
+
+      <div class="field">
+        <label>Meta Business Suite — situação de acesso</label>
+        <div class="options" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="meta_acesso" value="Prefiro adicionar a agência como parceira"><div class="option-dot"></div><span class="option-text">Prefiro adicionar a agência como parceira</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="meta_acesso" value="Preciso de ajuda para configurar"><div class="option-dot"></div><span class="option-text">Preciso de ajuda para configurar isso</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="meta_acesso" value="Não sei se temos acesso"><div class="option-dot"></div><span class="option-text">Não sei se temos acesso</span></div>
+        </div>
+      </div>
+
+      <div class="field"><label>Gmail vinculado ao Google Meu Negócio</label><input type="email" name="google_meu_negocio_email" placeholder="email@gmail.com"></div>
+      <div class="field"><label>Sistema de agendamento utilizado</label><input type="text" name="sistema_agendamento_nome" placeholder="Trinks, Booksy, WhatsApp, nenhum..."></div>
+      <div class="field"><label>Existe algum outro acesso relevante que a agência deve ter?</label><textarea name="outros_acessos_relevantes" placeholder="Ex: TikTok, YouTube, site atual, Canva da empresa..."></textarea></div>
+    </section>
+
+    <section class="form-section" id="s10">
+      <div class="section-header">
+        <div class="section-number">Seção 10</div>
+        <h2>Links e Materiais</h2>
+        <p>Compartilhe aqui tudo que já existe e pode alimentar a produção de conteúdo.</p>
+      </div>
+
+      <div class="field"><label>Drive com fotos e vídeos da barbearia</label><input type="url" name="drive_fotos_videos" placeholder="https://drive.google.com/..."></div>
+      <div class="field"><label>Arquivos da identidade visual / manual de marca</label><input type="url" name="identidade_visual_link" placeholder="https://..."></div>
+      <div class="field"><label>Referências visuais que vocês gostam</label><input type="url" name="referencias_visuais_link" placeholder="https://..."></div>
+      <div class="field"><label>Cardápio de serviços com preços</label><input type="url" name="cardapio_precos_link" placeholder="https://..."></div>
+      <div class="field"><label>Algum outro material ou documento útil?</label><textarea name="outros_materiais"></textarea></div>
+    </section>
+
+    <section class="form-section" id="s11">
+      <div class="section-header">
+        <div class="section-number">Seção 11</div>
+        <h2>Datas Importantes</h2>
+        <p>Essas datas entram no calendário editorial.</p>
+      </div>
+
+      <div class="field"><label>Data de aniversário da La Barba</label><input type="text" name="aniversario_labarba" placeholder="Ex: 14 de março"></div>
+      <div class="field"><label>Aniversário do Barbeiro 1</label><input type="text" name="aniversario_barbeiro_1" placeholder="Dia e mês"></div>
+      <div class="field"><label>Aniversário do Barbeiro 2</label><input type="text" name="aniversario_barbeiro_2" placeholder="Dia e mês"></div>
+      <div class="field"><label>Aniversário do Barbeiro 3</label><input type="text" name="aniversario_barbeiro_3" placeholder="Dia e mês"></div>
+      <div class="field"><label>Colaboradores de apoio: nome e aniversário</label><textarea name="colaboradores_aniversarios" placeholder="Ex: Maria — atendimento — 22 de junho"></textarea></div>
+      <div class="field"><label>Datas comemorativas específicas do segmento</label><textarea name="datas_comemorativas_segmento" placeholder="Ex: Dia do Barbeiro, Novembro Azul, Dia do Homem..."></textarea></div>
+      <div class="field"><label>Datas de lançamento, evento ou mudança nos próximos 6 meses</label><textarea name="datas_lancamentos_eventos"></textarea></div>
+    </section>
+
+    <section class="form-section" id="s12">
+      <div class="section-header">
+        <div class="section-number">Seção 12</div>
+        <h2>Números e Receita</h2>
+        <p>Esses dados são a linha de base para medir evolução.</p>
+      </div>
+
+      <div class="field">
+        <label>Quantos atendimentos a barbearia faz por semana, em média?</label>
+        <div class="options inline" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="atendimentos_semana" value="Menos de 30"><div class="option-dot"></div><span class="option-text">Menos de 30</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="atendimentos_semana" value="30–60"><div class="option-dot"></div><span class="option-text">30–60</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="atendimentos_semana" value="60–100"><div class="option-dot"></div><span class="option-text">60–100</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="atendimentos_semana" value="Mais de 100"><div class="option-dot"></div><span class="option-text">Mais de 100</span></div>
+        </div>
+      </div>
+
+      <div class="field"><label>Quantos atendimentos por semana o Vitor faz? E os outros barbeiros?</label><textarea name="atendimentos_por_barbeiro"></textarea></div>
+
+      <div class="field">
+        <label>Qual é o faturamento mensal aproximado hoje?</label>
+        <div class="options" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="faturamento_mensal" value="Até R$ 15.000/mês"><div class="option-dot"></div><span class="option-text">Até R$ 15.000/mês</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="faturamento_mensal" value="R$ 15.000 – R$ 30.000/mês"><div class="option-dot"></div><span class="option-text">R$ 15.000 – R$ 30.000/mês</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="faturamento_mensal" value="R$ 30.000 – R$ 50.000/mês"><div class="option-dot"></div><span class="option-text">R$ 30.000 – R$ 50.000/mês</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="faturamento_mensal" value="Acima de R$ 50.000/mês"><div class="option-dot"></div><span class="option-text">Acima de R$ 50.000/mês</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="faturamento_mensal" value="Prefiro não informar agora"><div class="option-dot"></div><span class="option-text">Prefiro não informar agora</span></div>
+        </div>
+      </div>
+
+      <div class="field"><label>Qual o ticket médio atual por atendimento?</label><input type="text" name="ticket_medio_detalhado" placeholder="Ex: R$ 75 por corte, R$ 120 corte + barba..."></div>
+
+      <div class="field">
+        <label>Qual a ocupação média da agenda atualmente?</label>
+        <div class="options" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="ocupacao_agenda" value="Abaixo de 50%"><div class="option-dot"></div><span class="option-text">Abaixo de 50% — muitos horários vagos</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="ocupacao_agenda" value="50–70%"><div class="option-dot"></div><span class="option-text">50–70% — razoável, mas tem espaço</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="ocupacao_agenda" value="70–90%"><div class="option-dot"></div><span class="option-text">70–90% — boa ocupação</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="ocupacao_agenda" value="Acima de 90%"><div class="option-dot"></div><span class="option-text">Acima de 90% — agenda cheia quase sempre</span></div>
+        </div>
+      </div>
+
+      <div class="field"><label>Qual serviço gera mais receita hoje?</label><input type="text" name="servico_gera_mais_receita"></div>
+      <div class="field"><label>Seguidores atuais no Instagram</label><input type="number" name="seguidores_instagram_atual" placeholder="Ex: 2400"></div>
+      <div class="field"><label>Qual o alcance médio dos posts recentes?</label><input type="text" name="alcance_medio_posts" placeholder="Ex: 300–500 por post"></div>
+
+      <div class="field">
+        <label>Vocês têm acesso às métricas do Instagram?</label>
+        <div class="options" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="acesso_insights" value="Sim — posso compartilhar prints"><div class="option-dot"></div><span class="option-text">Sim — e posso compartilhar prints</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="acesso_insights" value="Sim, mas nunca olhei muito"><div class="option-dot"></div><span class="option-text">Sim, mas nunca olhei muito</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="acesso_insights" value="Não tenho acesso"><div class="option-dot"></div><span class="option-text">Não tenho acesso</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section" id="s13">
+      <div class="section-header">
+        <div class="section-number">Seção 13</div>
+        <h2>Produção de Conteúdo</h2>
+        <p>Vamos planejar a primeira produção juntos.</p>
+      </div>
+
+      <div class="field">
+        <label>Quais os melhores dias da semana para produção?</label>
+        <div class="options inline" data-type="check">
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="dias_producao[]" value="Segunda"><div class="option-check"></div><span class="option-text">Segunda</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="dias_producao[]" value="Terça"><div class="option-check"></div><span class="option-text">Terça</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="dias_producao[]" value="Quarta"><div class="option-check"></div><span class="option-text">Quarta</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="dias_producao[]" value="Quinta"><div class="option-check"></div><span class="option-text">Quinta</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="dias_producao[]" value="Sexta"><div class="option-check"></div><span class="option-text">Sexta</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="checkbox" name="dias_producao[]" value="Sábado"><div class="option-check"></div><span class="option-text">Sábado</span></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Qual o melhor horário do dia para produção?</label>
+        <div class="options" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="horario_producao" value="Manhã"><div class="option-dot"></div><span class="option-text">Manhã (antes do movimento começar)</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="horario_producao" value="Meio do dia"><div class="option-dot"></div><span class="option-text">Meio do dia (entre picos)</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="horario_producao" value="Final do dia"><div class="option-dot"></div><span class="option-text">Final do dia (depois do pico)</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="horario_producao" value="Antes da abertura"><div class="option-dot"></div><span class="option-text">Antes da abertura</span></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Os barbeiros estão dispostos a participar das produções?</label>
+        <div class="options" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="barbeiros_participam_producao" value="Sim, todos topam"><div class="option-dot"></div><span class="option-text">Sim, todos topam</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="barbeiros_participam_producao" value="Alguns sim, outros nem tanto"><div class="option-dot"></div><span class="option-text">Alguns sim, outros nem tanto</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="barbeiros_participam_producao" value="Precisamos conversar antes"><div class="option-dot"></div><span class="option-text">Precisamos conversar antes</span></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Vocês já têm modelos ou clientes que topariam participar?</label>
+        <div class="options" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="modelos_clientes_producao" value="Sim — temos pessoas em mente"><div class="option-dot"></div><span class="option-text">Sim — temos pessoas em mente</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="modelos_clientes_producao" value="Talvez alguns clientes topem"><div class="option-dot"></div><span class="option-text">Talvez alguns clientes topem</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="modelos_clientes_producao" value="Não temos — precisamos de ajuda"><div class="option-dot"></div><span class="option-text">Não temos — precisamos de ajuda para encontrar</span></div>
+        </div>
+      </div>
+
+      <div class="field"><label>Qual perfil de modelo faz sentido para a primeira produção?</label><textarea name="perfil_modelo_producao" placeholder="Ex: Homem 30–40 anos, visual executivo/clean..."></textarea></div>
+      <div class="field"><label>Referência de conteúdo ou foto 1</label><input type="url" name="referencia_producao_1" placeholder="https://..."></div>
+      <div class="field"><label>Referência de conteúdo ou foto 2</label><input type="url" name="referencia_producao_2" placeholder="https://..."></div>
+      <div class="field"><label>Referência de conteúdo ou foto 3</label><input type="url" name="referencia_producao_3" placeholder="https://..."></div>
+
+      <div class="field">
+        <label>O espaço da barbearia já está pronto para produção?</label>
+        <div class="options" data-type="radio">
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="espaco_pronto_producao" value="Sim, está pronto"><div class="option-dot"></div><span class="option-text">Sim, está pronto — podemos agendar quando quiser</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="espaco_pronto_producao" value="Tem ajustes previstos"><div class="option-dot"></div><span class="option-text">Tem alguns ajustes previstos — melhor aguardar</span></div>
+          <div class="option-item" onclick="selectOption(this)"><input type="radio" name="espaco_pronto_producao" value="Passando por mudanças"><div class="option-dot"></div><span class="option-text">Passando por mudanças — precisamos conversar sobre prazo</span></div>
+        </div>
+      </div>
+
+      <div class="field"><label>Tem algo específico que querem registrar na primeira produção?</label><textarea name="registros_primeira_producao" placeholder="Ex: Processo completo de selagem, espaço, barbeiros juntos..."></textarea></div>
+    </section>
+
+  </div>
+
+  <div class="submit-section">
+    <div id="submitContent">
+      <h2>Pronto para enviar?</h2>
+      <p>Revise suas respostas e clique abaixo quando estiver tudo certo.</p>
+      <button type="submit" class="btn-submit">Enviar Briefing</button>
+    </div>
+
+    <div class="success-msg" id="successMsg">
+      <h3>Briefing recebido.</h3>
+      <p>Obrigado! Em até 48h nossa equipe entra em contato para alinhar os próximos passos.</p>
+    </div>
+
+    <div class="error-msg" id="errorMsg">
+      Não foi possível enviar agora. Verifique sua conexão e tente novamente.
+    </div>
+  </div>
+</form>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const scrolled = doc.scrollTop;
+    const total = doc.scrollHeight - doc.clientHeight;
+    const progress = total > 0 ? (scrolled / total * 100) : 0;
+    document.getElementById('progressBar').style.width = progress + '%';
+  });
+
+  const sections = document.querySelectorAll('.form-section');
+  const navLinks = document.querySelectorAll('.section-nav a');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => link.classList.remove('active'));
+        const active = document.querySelector(`.section-nav a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+
+  sections.forEach(section => observer.observe(section));
+
+  function selectOption(el) {
+    const group = el.closest('.options');
+    const type = group.dataset.type;
+    const input = el.querySelector('input');
+
+    if (type === 'radio') {
+      group.querySelectorAll('.option-item').forEach(item => {
+        item.classList.remove('selected');
+        const itemInput = item.querySelector('input');
+        if (itemInput) itemInput.checked = false;
+      });
+
+      el.classList.add('selected');
+      if (input) input.checked = true;
+    }
+
+    if (type === 'check') {
+      el.classList.toggle('selected');
+      if (input) input.checked = el.classList.contains('selected');
+    }
+  }
+
+  function selectScale(el, name) {
+    const wrap = document.querySelector(`.scale-wrap[data-name="${name}"]`);
+    wrap.querySelectorAll('.scale-item').forEach(item => item.classList.remove('selected'));
+    el.classList.add('selected');
+
+    let hidden = wrap.querySelector(`input[name="${name}"]`);
+
+    if (!hidden) {
+      hidden = document.createElement('input');
+      hidden.type = 'hidden';
+      hidden.name = name;
+      wrap.appendChild(hidden);
+    }
+
+    hidden.value = el.textContent.trim();
+  }
+
+  const form = document.getElementById('briefingForm');
+  const submitContent = document.getElementById('submitContent');
+  const successMsg = document.getElementById('successMsg');
+  const errorMsg = document.getElementById('errorMsg');
+  const submitButton = form.querySelector('.btn-submit');
+
+  form.addEventListener('submit', async function(event) {
+    event.preventDefault();
+
+    errorMsg.style.display = 'none';
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = 'Enviando...';
+
+    try {
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: new FormData(form),
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+
+      if (response.ok) {
+        form.reset();
+
+        document.querySelectorAll('.option-item.selected, .scale-item.selected').forEach(el => {
+          el.classList.remove('selected');
+        });
+
+        submitContent.style.display = 'none';
+        successMsg.style.display = 'block';
+
+        window.scrollTo({
+          top: document.body.scrollHeight,
+          behavior: 'smooth'
+        });
+      } else {
+        throw new Error('Erro no envio pelo Formspree');
+      }
+    } catch (error) {
+      errorMsg.style.display = 'block';
+      submitButton.disabled = false;
+      submitButton.textContent = 'Enviar Briefing';
+    }
+  });
+</script>
+
+</body>
+</html>
+```
